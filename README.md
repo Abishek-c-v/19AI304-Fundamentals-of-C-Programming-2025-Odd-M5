@@ -39,7 +39,47 @@
 ### Step 12: 
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+// Function declarations
+void swapv(int, int);
+void swapr(int *, int *);
+
+int main() {
+    int a = 10, b = 20;
+
+    // Demonstrating Call by Value
+    printf("Before swapv (Call by Value): a = %d, b = %d\n", a, b);
+    swapv(a, b);
+    printf("After swapv (Call by Value): a = %d, b = %d\n\n", a, b);
+
+    // Demonstrating Call by Reference
+    printf("Before swapr (Call by Reference): a = %d, b = %d\n", a, b);
+    swapr(&a, &b);
+    printf("After swapr (Call by Reference): a = %d, b = %d\n", a, b);
+
+    return 0;
+}
+
+// Call by Value function
+void swapv(int x, int y) {
+    int temp;
+    temp = x;
+    x = y;
+    y = temp;
+    printf("Inside swapv (formal parameters): x = %d, y = %d\n", x, y);
+}
+
+// Call by Reference function
+void swapr(int *x, int *y) {
+    int temp;
+    temp = *x;
+    *x = *y;
+    *y = temp;
+    printf("Inside swapr (actual parameters): *x = %d, *y = %d\n", *x, *y);
+}
+# Output:<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/b5b16a92-7726-456a-a0de-21009c9477e7" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +201,46 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *ptr;
+    int n, i, sum = 0;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    // Dynamically allocate memory using calloc()
+    ptr = (int *)calloc(n, sizeof(int));
+
+    // Check if memory has been successfully allocated
+    if (ptr == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+
+    // Accept integer inputs from the user
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", ptr + i);
+    }
+
+    // Compute the sum of the elements
+    for (i = 0; i < n; i++) {
+        sum += *(ptr + i);
+    }
+
+    // Print the sum
+    printf("Sum = %d\n", sum);
+
+    // Deallocate the memory
+    free(ptr);
+
+    return 0;
+}
+# Output:<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/f68a0c54-1b94-4030-b740-8eaa92371ecb" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +276,34 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+// Function prototype
+void displayArray(int *arr, int size);
+
+int main() {
+    int arr[5], i;
+
+    printf("Enter 5 integers:\n");
+    for (i = 0; i < 5; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    // Call user-defined function to display the array
+    displayArray(arr, 5);
+
+    return 0;
+}
+
+// Function to display array elements using pointer arithmetic
+void displayArray(int *arr, int size) {
+    printf("Array elements are: ");
+    for (int i = 0; i < size; i++) {
+        printf("%d ", *(arr + i));
+    }
+    printf("\n");
+}
+# Output:<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/cdb727aa-598a-479e-8e17-7a7b21e5a311" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
