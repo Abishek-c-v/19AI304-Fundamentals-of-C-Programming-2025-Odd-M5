@@ -117,7 +117,41 @@ void swapr(int *x, int *y) {
 ### Step 10:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+// Recursive function declaration
+int fibo(int x);
+
+int main() {
+    int n, i;
+
+    printf("Enter the number of terms (n): ");
+    scanf("%d", &n);
+
+    if (n <= 0) {
+        printf("Please enter a positive integer.\n");
+        return 1;
+    }
+
+    printf("Fibonacci series of %d terms: ", n);
+    for (i = 0; i < n; i++) {
+        printf("%d ", fibo(i));
+    }
+    printf("\n");
+
+    return 0;
+}
+
+// Recursive function to return the Fibonacci number at position x
+int fibo(int x) {
+    if (x == 0 || x == 1) {
+        return x;
+    } else {
+        return fibo(x - 1) + fibo(x - 2);
+    }
+}
+# Output:<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/d5180c55-9cc8-49c6-8fcd-735adba03fbc" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -159,7 +193,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+// Recursive function declaration
+void printEvenOdd(int cur, int limit);
+
+int main() {
+    int lowerLimit, upperLimit;
+
+    // Input lower and upper limits from the user
+    printf("Enter lower limit: ");
+    scanf("%d", &lowerLimit);
+    printf("Enter upper limit: ");
+    scanf("%d", &upperLimit);
+
+    printf("Even/odd numbers from %d to %d are: ", lowerLimit, upperLimit);
+    printEvenOdd(lowerLimit, upperLimit);
+    printf("\n");
+
+    return 0;
+}
+
+// Recursive function to print even or odd numbers in a given range
+void printEvenOdd(int cur, int limit) {
+    if (cur > limit) {
+        return;
+    }
+
+    if (cur == limit || cur + 2 > limit) {
+        printf("%d", cur);
+    } else {
+        printf("%d, ", cur);
+    }
+
+    // Recursively call printEvenOdd with step of 2
+    printEvenOdd(cur + 2, limit);
+}
+# Output:<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/032ada67-ddb1-4605-890a-a573dea64b17" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
